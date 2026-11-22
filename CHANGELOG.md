@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.7
+
+- Requires `logos-golang-protocol` v0.65.0 (factory commands, and what
+  came since v0.57.0: composite commands, a hello's own connections,
+  connection updates, legacy commands, feedback's info level). No change of
+  its own.
+
 ## v0.3.6
 
 - Requires `logos-golang-protocol` v0.57.0 (the screenshot result, a
