@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.0
+
+- `logstream.Attrs(...slog.Attr)`: slog attributes built into a log record's attr structure (groups nested, values as the JSON handler writes them, at most `protocol.MaxLogAttrs`), for a channel to say who a fetched file is for (`protocol.DistributionRecipient.Details`) as its request log line does. Requires `logos-golang-protocol` v0.72.0.
+
 ## v0.3.7
 
 - Requires `logos-golang-protocol` v0.65.0 (factory commands, and what

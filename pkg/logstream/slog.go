@@ -81,6 +81,23 @@ func (h *handler) WithGroup(name string) slog.Handler {
 	return &c
 }
 
+// Attrs are attrs as a log record carries them (protocol.LogRecord.Attrs):
+// groups as nested objects, values as the JSON handler writes them, at most
+// protocol.MaxLogAttrs of them, in order; nil for none. A channel builds what
+// it says of a fetched file's recipient with it
+// (protocol.DistributionRecipient.Details), so the record reads as the
+// request's log line does.
+func Attrs(attrs ...slog.Attr) map[string]any {
+	b := &attrBuilder{root: map[string]any{}, budget: protocol.MaxLogAttrs}
+	for _, a := range attrs {
+		b.add(nil, a)
+	}
+	if len(b.root) == 0 {
+		return nil
+	}
+	return b.root
+}
+
 // attrBuilder assembles nested attrs, keeping at most budget leaf values.
 type attrBuilder struct {
 	root   map[string]any
