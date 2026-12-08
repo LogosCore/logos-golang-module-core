@@ -310,6 +310,9 @@ type registerReply struct {
 	HeartbeatIntervalSecs int                        `json:"heartbeat_interval_seconds"`
 	HeartbeatGraceMisses  int                        `json:"heartbeat_grace_misses"`
 	Config                map[string]json.RawMessage `json:"config"`
+	// LinkSecret is what the instance's requests to core's module endpoints
+	// carry from now on (LinkSecret).
+	LinkSecret string `json:"link_secret"`
 }
 
 type heartbeatRequest struct {
@@ -365,6 +368,7 @@ func (c *Client) Register(ctx context.Context) (BootstrapConfig, error) {
 	if err := c.call(ctx, TypeRegister, req, &rep); err != nil {
 		return BootstrapConfig{}, err
 	}
+	SetLinkSecret(c.id.Instance, rep.LinkSecret)
 	boot := bootstrapFrom(rep)
 	if err := c.applyManagement(ctx, &boot); err != nil {
 		return BootstrapConfig{}, err
