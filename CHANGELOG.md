@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.0
+
+- **The link secret.** The lifecycle client keeps the `link_secret` of every
+  register reply, per instance (`lifecycle.LinkSecret`, `SetLinkSecret`):
+  channel-core's and factory-core's clients send it to core's module
+  endpoints, which take no request without it.
+- **Core's broker over TLS.** `module.BrokerURL` reads the broker's URL from
+  the environment (`RABBITMQ_HOST`, `_PORT`, `_USER`, `_PASSWORD`,
+  `_VHOST`), and `RABBITMQ_TLS=true` makes it `amqps` on 5671: `module.Run`
+  dials it trusting core's certificate as `coretls` says
+  (`LOGOS_CORE_CA_FILE`, `_CERT_SHA256`, `_TLS_INSECURE`).
+- Requires `logos-golang-protocol` v0.78.0.
+
 ## v0.4.2
 
 - Requires `logos-golang-protocol` v0.77.1 (packing pooled, a CBOR reader
