@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.2
+
+- Requires `logos-golang-protocol` v0.77.1 (packing pooled, a CBOR reader
+  that refuses simple values the formats leave out). No change of its own.
+
 ## v0.4.1
 
 - Requires `logos-golang-protocol` v0.77.0 (the table, event_sequence and
