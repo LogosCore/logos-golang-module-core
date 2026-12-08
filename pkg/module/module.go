@@ -43,7 +43,9 @@ func RPCQueue(moduleType, instance string) string {
 
 // Config describes one module instance's control-plane session.
 type Config struct {
-	// AMQPURL is the RabbitMQ URL core's control plane runs on.
+	// AMQPURL is the RabbitMQ URL core's control plane runs on (BrokerURL
+	// reads it from the environment): amqps dials over TLS, trusting core's
+	// certificate as coretls says.
 	AMQPURL string
 	// Identity is sent at registration. An empty RPCQueue defaults to
 	// RPCQueue(Identity.ModuleType, Identity.Instance).
@@ -175,7 +177,7 @@ func retryAfter(err error, backoff time.Duration) (time.Duration, string) {
 // only on ctx cancellation (after deregistering).
 func runSession(ctx context.Context, cfg Config, router *mgmt.Router, logger func() *slog.Logger) error {
 	id := cfg.Identity
-	conn, err := amqp.Dial(cfg.AMQPURL)
+	conn, err := dialBroker(cfg.AMQPURL)
 	if err != nil {
 		return fmt.Errorf("connect to RabbitMQ: %w", err)
 	}
