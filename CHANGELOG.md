@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.1
+
+- Requires `logos-golang-protocol` v0.79.0 (several frames of a track in one
+  `media` item). No change of its own.
+
 ## v0.5.0
 
 - **The link secret.** The lifecycle client keeps the `link_secret` of every
