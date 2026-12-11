@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.2
+
+- Requires `logos-golang-protocol` v0.81.1 (int64 transfer bounds and pooled
+  `PackIn` compression buffers). No change of its own.
+
 ## v0.5.1
 
 - Requires `logos-golang-protocol` v0.79.0 (several frames of a track in one
