@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.3
+
+- Requires `logos-golang-protocol` v0.81.2 (tunnel item fast-path decoding,
+  strict `ReadTunnel` key handling, `Bound` validation, and `ReadVPNFrame`
+  array-header bound). No change of its own.
+
 ## v0.5.2
 
 - Requires `logos-golang-protocol` v0.81.1 (int64 transfer bounds and pooled
